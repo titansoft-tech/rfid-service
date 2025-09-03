@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+.env
+
+# Tools & caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Editors/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs & runtime
+logs/
+*.log
+
+# Local configs (use config.example.yaml in repo)
+src/config.yaml
+
+# Build outputs
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,16 @@
+services:
+  rfid-api:
+    build: .
+    ports:
+      - "8003:8003"
+    environment:
+      - PYTHONPATH=/app
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 7s
+    restart: always
+
+

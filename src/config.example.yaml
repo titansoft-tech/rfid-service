@@ -1,0 +1,60 @@
+service:
+  name: "rfid-service"
+  env: "development"
+  version: "1.0.0"
+
+logging:
+  level: "INFO"
+  file: "./logs/service.log"
+  max_size_mb: 10
+  backup_count: 5
+
+# In-memory tag storage settings
+tag_storage:
+  retention_sec: 10
+  tag_cleanup_task_sleep_sec: 5
+
+# RFID Reader monitoring and health check settings
+monitoring:
+  # Health check thresholds (in seconds)
+  healthy_report_threshold_sec: 3
+  warning_report_threshold_sec: 1
+
+  # Automatic reconnection settings
+  enable_auto_reconnect: false   # Disable by default for demo/no-hardware environments
+  reconnect_threshold_sec: 3
+  max_reconnect_attempts: 3
+  reconnect_cooldown_sec: 2
+
+  # Grace period after startup before monitoring
+  startup_grace_period_sec: 5
+
+# No readers by default for safe startup
+rfid_devices: []
+
+# Example reader (uncomment and adjust to your environment)
+# rfid_devices:
+#   - name: "RFID7500"
+#     type: "FX7500"
+#     ip: "192.168.1.253"
+#     port: 5084
+#     antennas: [1, 3]
+#     duration: 1
+#     start_inventory: true
+#     tx_power: 0
+#     session: 0
+#     tag_population: 4
+#     disconnect_when_done: false
+#     reconnect: true
+#     startup_delay: 5.0
+#     connection_timeout: 15.0
+#     tag_content_selector:
+#       EnableAntennaID: true
+#       EnableLastSeenTimestamp: true
+#       EnableTagSeenCount: true
+#       EnablePeakRSSI: true
+#     mode_identifier: 3
+#     tag_filter_prefixes:
+#       - "9d00"
+#       - "201508"
+#       - "1100EE"

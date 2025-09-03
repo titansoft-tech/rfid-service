@@ -1,0 +1,37 @@
+# VCS
+.git
+.gitignore
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual envs
+.venv/
+venv/
+
+# Tests (not needed in runtime image)
+tests/
+.pytest_cache/
+
+# Local configs not for images
+*.local.yaml
+
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+
+# Docker compose (not needed inside image)
+docker-compose.yml

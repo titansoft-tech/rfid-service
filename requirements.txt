@@ -1,0 +1,21 @@
+# RFID specific
+sllurp==2.0.1
+
+# Existing dependencies with version updates
+fastapi==0.115.12
+uvicorn==0.22.0
+pydantic==2.8.2
+pyyaml==6.0.1
+python-dateutil==2.8.2
+pytz==2023.3
+aiofiles==23.1.0
+httpx==0.24.0  
+
+# Production
+gunicorn==20.1.0
+httptools==0.5.0
+
+# Development
+pytest==7.3.1
+pytest-asyncio==0.21.0
+pytest-mock==3.10.0
